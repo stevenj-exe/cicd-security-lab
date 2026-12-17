@@ -1,0 +1,3 @@
+# Fake token committed on purpose for the lab. It never worked anywhere.
+# With a real token: rotate it first, then add the exception with a reason and an owner.
+c9b9e04f4db7c425716c317f0abaabdd8cffc809:config.py:github-pat:2
