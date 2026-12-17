@@ -30,7 +30,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install semgrep
-      - run: semgrep scan --config p/python --error --metrics off
+      - name: Full audit report (never fails the build)
+        run: semgrep scan --config p/security-audit --metrics off
+      - name: Gate on the rules we enforce
+        run: semgrep scan --config p/python --config r/python.lang.security.audit.eval-detected.eval-detected --error --metrics off
 
   sca:
     runs-on: ubuntu-latest
