@@ -1,11 +1,12 @@
+import ast
 import sqlite3
 
 
 def find_user(conn, name):
-    # BAD: the user's input is pasted straight into the SQL
-    return conn.execute(f"SELECT * FROM users WHERE name = '{name}'").fetchall()
+    # FIXED: the ? placeholder keeps the input as data, never as SQL
+    return conn.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall()
 
 
 def calculate(expression):
-    # BAD: runs whatever the user types as Python code
-    return eval(expression)
+    # FIXED: literal_eval accepts plain values like numbers and lists, never code
+    return ast.literal_eval(expression)
