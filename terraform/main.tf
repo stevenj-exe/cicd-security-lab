@@ -7,7 +7,7 @@ resource "aws_security_group" "web" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["203.0.113.10/32"]
   }
 }
 
@@ -17,10 +17,10 @@ resource "aws_instance" "web" {
   vpc_security_group_ids = [aws_security_group.web.id]
 
   metadata_options {
-    http_tokens = "optional"
+    http_tokens = "required"
   }
 
   root_block_device {
-    encrypted = false
+    encrypted = true
   }
 }
